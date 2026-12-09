@@ -1,4 +1,3 @@
-
 * { box-sizing: border-box; }
 body { font-family: sans-serif; margin: 0; padding: 0; background: #1a1a1a; }
 
@@ -160,3 +159,109 @@ footer {
 .footer-brand p {
     margin: 0;
 }
+
+/* ---- Sugerencias de la barra de busqueda ---- */
+.search-wrap { position: relative; }
+.sugerencias {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1050;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: #c9ced8;
+    border: 2px solid black;
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+    max-height: 60vh;
+    overflow-y: auto;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .3);
+}
+.sugerencias[hidden] { display: none; }
+.sugerencias a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 12px;
+    color: #111;
+    text-decoration: none;
+    font-size: 14px;
+}
+.sugerencias a:hover,
+.sugerencias li.activa a { background: #b4bcc9; }
+.sugerencias img {
+    width: 40px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 3px;
+    flex-shrink: 0;
+    background: #8b93a1;
+}
+.sugerencias .sin-resultados { padding: 10px 12px; font-size: 14px; color: #333; }
+
+/* ---- Menu del perfil ---- */
+.perfil-wrap { position: relative; cursor: pointer; outline: none; }
+.perfil-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: -20px;
+    width: 280px;
+    margin-top: 10px;
+    padding: 18px 16px 16px;
+    background: #fff;
+    border: 4px solid #000;
+    border-radius: 24px;
+    text-align: left;
+    z-index: 1000;
+}
+.perfil-menu::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    height: 14px;
+}
+.perfil-menu::after {
+    content: "";
+    position: absolute;
+    top: -14px;
+    right: 46px;
+    width: 22px;
+    height: 22px;
+    background: #fff;
+    border-left: 4px solid #000;
+    border-top: 4px solid #000;
+    transform: rotate(45deg);
+}
+.perfil-wrap:hover .perfil-menu,
+.perfil-wrap:focus-within .perfil-menu { display: block; }
+.perfil-item, .perfil-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    color: #000;
+    font-size: 15px;
+    text-decoration: none;
+}
+.perfil-item { background: #c9ced8; }
+.perfil-link { padding-left: 4px; }
+.perfil-item:hover, .perfil-link:hover { color: #000; filter: brightness(.94); }
+.perfil-item i, .perfil-link i { font-size: 20px; }
+.perfil-salir {
+    display: block;
+    margin: 4px 18px 0;
+    padding: 6px 0;
+    background: #ff2e2e;
+    border: 3px solid #000;
+    color: #000;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+}
+.perfil-salir:hover { background: #e01f1f; color: #000; }

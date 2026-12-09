@@ -47,8 +47,11 @@ public class JuegoDAO {
                 + "FROM juego_catalogo WHERE activo = 1");
         List<String> params = new ArrayList<>();
         if (texto != null && !texto.trim().isEmpty()) {
-            sql.append(" AND titulo LIKE ?");
-            params.add("%" + texto.trim() + "%");
+            sql.append(" AND ").append(EMPIEZA_PALABRA);
+            String t = likeSeguro(texto.trim());
+            params.add(t + "%");
+            params.add("% " + t + "%");
+            params.add("%-" + t + "%");
         }
         if (categoria != null && !categoria.trim().isEmpty()) {
             sql.append(" AND categoria = ?");
@@ -74,6 +77,44 @@ public class JuegoDAO {
         return lista;
     }
  
+    
+    static String likeSeguro(String texto) {
+        return texto.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+    }
+
+    
+    private static final String EMPIEZA_PALABRA = "(titulo LIKE ? OR titulo LIKE ? OR titulo LIKE ?)";
+
+  
+    public List<Juegocatalogo> sugerir(String texto, int limite) throws SQLException {
+        List<Juegocatalogo> lista = new ArrayList<>();
+        if (texto == null || texto.trim().isEmpty() || limite < 1) {
+            return lista;
+        }
+        String t = likeSeguro(texto.trim());
+        String sql = "SELECT id, titulo, imagen FROM juego_catalogo "
+                + "WHERE activo = 1 AND " + EMPIEZA_PALABRA + " "
+                + "ORDER BY (titulo LIKE ?) DESC, titulo "
+                + "LIMIT ?";
+        try (Connection c = conectar(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, t + "%");
+            ps.setString(2, "% " + t + "%");
+            ps.setString(3, "%-" + t + "%");
+            ps.setString(4, t + "%");
+            ps.setInt(5, limite);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Juegocatalogo j = new Juegocatalogo();
+                    j.setId(rs.getInt("id"));
+                    j.setTitulo(rs.getString("titulo"));
+                    j.setImagen(rs.getString("imagen"));
+                    lista.add(j);
+                }
+            }
+        }
+        return lista;
+    }
+
     /** Un solo juego con todos sus datos (para la pagina de detalle). null si no existe. */
     public Juegocatalogo obtener(int id) throws SQLException {
         String sql = "SELECT id, titulo, categoria, plataforma, precio, imagen, stock, proximamente, "
@@ -114,4 +155,5 @@ public class JuegoDAO {
         return valores;
     }
 }
+ 
  

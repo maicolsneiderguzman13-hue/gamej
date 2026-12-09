@@ -1,0 +1,13 @@
+<%@page import="com.gamejod.util.Html"%>
+<% String qBuscar = (String) request.getAttribute("q"); %>
+<div class="search-wrap" style="flex: 1; min-width: 220px; margin-left: 20px;">
+    <form class="search-bar d-flex" action="CatalogoController" method="get" role="search">
+        <input type="text" id="buscarInput" name="q" placeholder="buscar...." maxlength="60"
+               autocomplete="off" aria-label="Buscar juegos"
+               role="combobox" aria-autocomplete="list" aria-controls="sugerencias" aria-expanded="false"
+               value="<%= Html.esc(qBuscar == null ? "" : qBuscar) %>"/>
+        <button type="submit" aria-label="Buscar"><i class="bi bi-search"></i></button>
+    </form>
+    <ul id="sugerencias" class="sugerencias" role="listbox" hidden></ul>
+</div>
+

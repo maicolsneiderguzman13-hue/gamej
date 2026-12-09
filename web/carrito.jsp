@@ -85,10 +85,12 @@
 
         <div class="car-pie">
             <span class="car-total">Total: <span id="total"><%= Moneda.cop(total == null ? 0 : total) %></span></span>
+            <form method="post" action="PedidoController">
+                <button class="car-boton" type="submit" id="finalizar">Finalizar compra</button>
+            </form>
         </div>
     <% } %>
 </main>
 </body>
 </html>
-
 

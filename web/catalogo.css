@@ -1,0 +1,73 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 18/11/2026, 4:24:54 p. m.
+    Author     : maico
+*/
+.catalogo { color: #f2f2f2; padding-bottom: 40px; }
+.catalogo-titulo { font-size: 1.5rem; margin: 18px 0 14px; }
+
+.catalogo-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.catalogo-filtros label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; }
+.catalogo-filtros select {
+    min-width: 160px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 2px solid black;
+    background: white;
+}
+.catalogo-filtros button {
+    padding: 7px 18px;
+    border-radius: 6px;
+    border: 2px solid black;
+    background: #2962da;
+    color: white;
+    cursor: pointer;
+}
+.catalogo-filtros a { color: #9db8f5; font-size: 13px; }
+
+.catalogo-aviso { color: #cfcfcf; margin: 6px 0 14px; }
+.catalogo-error { color: #ff9b9b; }
+
+.juego-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    padding: 10px;
+    background: #2a2a2a;
+    border-radius: 8px;
+    color: #f2f2f2;
+    text-decoration: none;
+    transition: transform .12s, background .12s;
+}
+.juego-card:hover { background: #343434; transform: translateY(-2px); color: #fff; }
+.juego-card img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #444;
+}
+.juego-nombre { font-weight: 600; font-size: 14px; margin-top: 4px; }
+.juego-meta { font-size: 12px; color: #aaa; }
+.juego-precio { margin-top: auto; font-size: 14px; color: #8fe08f; }
+.juego-etiqueta {
+    margin-top: auto;
+    align-self: flex-start;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #2962da;
+    color: white;
+}
+.juego-etiqueta.agotado { background: #8a2b2b; }
+

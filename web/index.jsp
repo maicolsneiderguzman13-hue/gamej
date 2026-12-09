@@ -5,6 +5,7 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="com.gamejod.util.Html"%>
 <!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
@@ -22,28 +23,37 @@
         <div style="display: flex; align-items: center; flex-wrap: nowrap; gap: 20px; width: 100%;">
             <img src="img/Gamjod.jpeg" style="height: 200px; width: auto; flex-shrink: 0;">
 
-        <div class="search-bar d-flex" style="flex: 1; min-width: 220px; margin-left: 20px;">
-            <input type="text" placeholder="buscar...."/>
-            <button><i class="bi bi-search"></i></button>
-        </div>
+        <%@ include file="/WEB-INF/buscador.jspf" %>
 
          <div class="nav-icons">
             <% if (session.getAttribute("usuario") != null) { %>
-                <span class="btn-start" style="cursor:default;">Hola, <%= session.getAttribute("usuario") %></span>
+                <span class="btn-start" style="cursor:default;">Hola, <%= Html.esc(String.valueOf(session.getAttribute("usuario"))) %></span>
             <% } else { %>
                 <button class="btn-start" onclick="window.location.href='login.jsp'">START</button>
             <% } %>
             <div class="nav-icons-bottom">
-             <div class="text-center">
+             <div class="text-center perfil-wrap" tabindex="0">
                 <i class="bi bi-person nav-icon" style="display:block;"></i>
                    <span class="nav-icon-label">perfil</span>
+                <div class="perfil-menu">
+                    <% if (session.getAttribute("usuario") != null) { %>
+                        <div class="perfil-item"><i class="bi bi-person-circle"></i> <%= Html.esc(String.valueOf(session.getAttribute("usuario"))) %></div>
+                        <a class="perfil-item" href="login.jsp"><i class="bi bi-plus-lg"></i> Añadir cuenta</a>
+                        <a class="perfil-link" href="PedidoController"><i class="bi bi-clock-history"></i> Historial de pedidos</a>
+                        <a class="perfil-salir" href="LogoutController">Salir</a>
+                    <% } else { %>
+                        <a class="perfil-item" href="login.jsp"><i class="bi bi-box-arrow-in-right"></i> Iniciar sesión</a>
+                        <a class="perfil-item" href="registro.jsp"><i class="bi bi-person-plus"></i> Crear cuenta</a>
+                    <% } %>
                 </div>
+             </div>
                 <div class="text-center">
                       <i class="bi bi-star nav-icon" style="display:block;"></i>
                       <span class="nav-icon-label">favoritos</span>
                 </div>
-                <<a href="CarritoController" title="Carrito" style="text-decoration:none;"><i class="bi bi-cart3 nav-icon"></i></a>
+                <a href="CarritoController" title="Carrito" style="text-decoration:none;"><i class="bi bi-cart3 nav-icon"></i></a>
                 <i class="bi bi-gear nav-icon"></i>
+            </div>
             </div>
         </div>
     </nav>
@@ -53,12 +63,12 @@
             <div class="dropdown flex-fill text-center">
                  <a class="nav-link dropdown-toggle w-100 py-2" href="#" data-bs-toggle="dropdown">categorias</a>
                  <ul class="dropdown-menu">
-                    <li> <a class="dropdown-item" href="#">accion</a></li>
-                    <li> <a class="dropdown-item" href="#">aventura</a></li>
-                    <li> <a class="dropdown-item" href="#">RPG</a></li>
-                    <li> <a class="dropdown-item" href="#">terror</a></li>
-                    <li> <a class="dropdown-item" href="#">deportes</a></li>
-                    <li> <a class="dropdown-item" href="#">indie</a></li>
+                    <li> <a class="dropdown-item" href="CatalogoController?categoria=Accion">accion</a></li>
+                    <li> <a class="dropdown-item" href="CatalogoController?categoria=Aventura">aventura</a></li>
+                    <li> <a class="dropdown-item" href="CatalogoController?categoria=RPG">RPG</a></li>
+                    <li> <a class="dropdown-item" href="CatalogoController?categoria=Terror">terror</a></li>
+                    <li> <a class="dropdown-item" href="CatalogoController?categoria=Deportes">deportes</a></li>
+                    <li> <a class="dropdown-item" href="CatalogoController?categoria=Indie">indie</a></li>
                  </ul>
             </div>
 
@@ -133,7 +143,6 @@
                         <p class="game-tittle">Marvel Spiderman</p>
                     </div>
                 </div>
-                </div>
             </div>
         </div>
 
@@ -164,6 +173,12 @@
                         <p class="game-tittle">God Of War</p>
                     </div>
                 </div>
+                 <div class="col-6 col-sm-3 col-md-3 col-lg-2">
+                     <div class="game-card">
+                        <img src="img/COD4.jpg" alt="Call Of Duty: Modern Warfare 4">
+                        <p class="game-tittle">Call Of Duty: Modern Warfare 4</p>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
@@ -192,7 +207,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   var ids = {"rerq.jpg":1,"re4.jpg":2,"lego.jpg":3,"sub.jpg":4,"re2.jpg":5,"f.jpg":6,
-             "gta.jpg":7,"ps.jpg":8,"gears.jpg":9,"doom.jpg":10,"cuphead.jpg":11,"gow.jpg":12};
+             "gta.jpg":7,"ps.jpg":8,"gears.jpg":9,"doom.jpg":10,"cuphead.jpg":11,"gow.jpg":12,"COD4.jpg":13};
   document.querySelectorAll('.game-card').forEach(function (c) {
     var f = c.querySelector('img').getAttribute('src').split('/').pop();
     if (ids[f]) {
@@ -201,5 +216,6 @@
     }
   });
 </script>
+    <script src="buscador.js" defer></script>
 </body>
 </html>
