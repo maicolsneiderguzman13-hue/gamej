@@ -84,10 +84,7 @@
             <span style="background:#e53935;color:#fff;border-radius:4px;padding:2px 8px">Oferta -<%= j.getDescuento() %>%</span>
             <del><%= Moneda.cop(j.getPrecioNormal()) %></del>
             <% } %>
-            <% if (j.getDescuento() > 0) { %>
-            <span style="background:#e53935;color:#fff;border-radius:4px;padding:2px 8px">Oferta -<%= j.getDescuento() %>%</span>
-            <del><%= Moneda.cop(j.getPrecioNormal()) %></del>
-            <% } %>
+      
             <span class="det-precio"><%= Moneda.cop(j.getPrecio()) %></span>
         </div>
     </section>
