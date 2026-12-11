@@ -12,12 +12,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
 /**
  *
  * @author maico
  */
 public class CarritoDAO {
- 
+
     private Connection conectar() throws SQLException {
         Connection c = ConexionDB.getConnection();
         if (c == null) {
@@ -25,8 +26,7 @@ public class CarritoDAO {
         }
         return c;
     }
- 
-    /** Busca el id del usuario a partir del nombre que quedó en la sesión. */
+
     public Integer idUsuario(String usuario) throws SQLException {
         try (Connection c = conectar();
              PreparedStatement ps = c.prepareStatement("SELECT id FROM usuario WHERE usuario = ?")) {
@@ -36,9 +36,9 @@ public class CarritoDAO {
             }
         }
     }
- 
+
     public List<ItemCarrito> items(int usuarioId) throws SQLException {
-        String sql = "SELECT j.id, j.titulo, j.imagen, j.precio, j.stock, ci.cantidad "
+        String sql = "SELECT j.id, j.titulo, j.imagen, FLOOR(j.precio * (100 - j.descuento) / 100) AS precio, j.stock, ci.cantidad "
                 + "FROM carrito_item ci JOIN juego_catalogo j ON j.id = ci.juego_id "
                 + "WHERE ci.usuario_id = ? ORDER BY ci.id";
         List<ItemCarrito> lista = new ArrayList<>();
@@ -59,8 +59,7 @@ public class CarritoDAO {
         }
         return lista;
     }
- 
-    /** Suma el total de todas las líneas. */
+
     public static long total(List<ItemCarrito> items) {
         long t = 0;
         for (ItemCarrito it : items) {
@@ -68,8 +67,7 @@ public class CarritoDAO {
         }
         return t;
     }
- 
-    /** Agrega una unidad del juego al carrito. */
+
     public String agregar(int usuarioId, int juegoId) throws SQLException {
         try (Connection c = conectar()) {
             String titulo;
@@ -105,8 +103,7 @@ public class CarritoDAO {
             return null;
         }
     }
- 
-    /** Cambia la cantidad (delta = +1 o -1). Si llega a 0 se quita el juego. */
+
     public String cambiar(int usuarioId, int juegoId, int delta) throws SQLException {
         try (Connection c = conectar()) {
             int actual = cantidadActual(c, usuarioId, juegoId);
@@ -140,13 +137,13 @@ public class CarritoDAO {
             return null;
         }
     }
- 
+
     public void quitar(int usuarioId, int juegoId) throws SQLException {
         try (Connection c = conectar()) {
             quitarCon(c, usuarioId, juegoId);
         }
     }
- 
+
     private int cantidadActual(Connection c, int usuarioId, int juegoId) throws SQLException {
         try (PreparedStatement ps = c.prepareStatement(
                 "SELECT cantidad FROM carrito_item WHERE usuario_id = ? AND juego_id = ?")) {
@@ -157,7 +154,7 @@ public class CarritoDAO {
             }
         }
     }
- 
+
     private void quitarCon(Connection c, int usuarioId, int juegoId) throws SQLException {
         try (PreparedStatement ps = c.prepareStatement(
                 "DELETE FROM carrito_item WHERE usuario_id = ? AND juego_id = ?")) {

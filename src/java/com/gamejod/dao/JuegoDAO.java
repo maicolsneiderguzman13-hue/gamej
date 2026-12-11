@@ -17,8 +17,10 @@ import java.util.List;
  *
  * @author maico
  */
+
+
 public class JuegoDAO {
- 
+
     private Connection conectar() throws SQLException {
         Connection c = ConexionDB.getConnection();
         if (c == null) {
@@ -26,24 +28,23 @@ public class JuegoDAO {
         }
         return c;
     }
- 
+
     private Juegocatalogo mapear(ResultSet rs) throws SQLException {
         Juegocatalogo j = new Juegocatalogo();
         j.setId(rs.getInt("id"));
         j.setTitulo(rs.getString("titulo"));
         j.setCategoria(rs.getString("categoria"));
         j.setPlataforma(rs.getString("plataforma"));
-        j.setPrecio(rs.getInt("precio"));
+        j.aplicarPrecio(rs.getInt("precio"), rs.getInt("descuento"));
         j.setImagen(rs.getString("imagen"));
         j.setStock(rs.getInt("stock"));
         j.setProximamente(rs.getBoolean("proximamente"));
         return j;
     }
- 
-    /** Lista los juegos. Cualquier filtro vacío o null se ignora. */
+
     public List<Juegocatalogo> listar(String texto, String categoria, String plataforma) throws SQLException {
         StringBuilder sql = new StringBuilder(
-                "SELECT id, titulo, categoria, plataforma, precio, imagen, stock, proximamente "
+                "SELECT id, titulo, categoria, plataforma, precio, descuento, imagen, stock, proximamente "
                 + "FROM juego_catalogo WHERE activo = 1");
         List<String> params = new ArrayList<>();
         if (texto != null && !texto.trim().isEmpty()) {
@@ -62,7 +63,7 @@ public class JuegoDAO {
             params.add(plataforma.trim());
         }
         sql.append(" ORDER BY titulo");
- 
+
         List<Juegocatalogo> lista = new ArrayList<>();
         try (Connection c = conectar(); PreparedStatement ps = c.prepareStatement(sql.toString())) {
             for (int i = 0; i < params.size(); i++) {
@@ -76,16 +77,13 @@ public class JuegoDAO {
         }
         return lista;
     }
- 
-    
+
     static String likeSeguro(String texto) {
         return texto.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 
-    
     private static final String EMPIEZA_PALABRA = "(titulo LIKE ? OR titulo LIKE ? OR titulo LIKE ?)";
 
-  
     public List<Juegocatalogo> sugerir(String texto, int limite) throws SQLException {
         List<Juegocatalogo> lista = new ArrayList<>();
         if (texto == null || texto.trim().isEmpty() || limite < 1) {
@@ -115,9 +113,8 @@ public class JuegoDAO {
         return lista;
     }
 
-    /** Un solo juego con todos sus datos (para la pagina de detalle). null si no existe. */
     public Juegocatalogo obtener(int id) throws SQLException {
-        String sql = "SELECT id, titulo, categoria, plataforma, precio, imagen, stock, proximamente, "
+        String sql = "SELECT id, titulo, categoria, plataforma, precio, descuento, imagen, stock, proximamente, "
                 + "banner, jugadores, generos, clasificacion, calificacion, num_calificaciones "
                 + "FROM juego_catalogo WHERE id = ? AND activo = 1";
         try (Connection c = conectar(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -138,8 +135,7 @@ public class JuegoDAO {
             }
         }
     }
- 
-    /** Valores distintos de una columna (categoria o plataforma) para llenar los filtros. */
+
     public List<String> valoresDistintos(String columna) throws SQLException {
         if (!"categoria".equals(columna) && !"plataforma".equals(columna)) {
             throw new IllegalArgumentException("Columna no permitida");
@@ -155,5 +151,3 @@ public class JuegoDAO {
         return valores;
     }
 }
- 
- 

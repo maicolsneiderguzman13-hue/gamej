@@ -103,6 +103,10 @@
                             <% } else if (j.getStock() <= 0) { %>
                                 <span class="juego-etiqueta agotado">Agotado</span>
                             <% } else { %>
+                                <% if (j.getDescuento() > 0) { %>
+                                    <span style="background:#e53935;color:#fff;border-radius:4px;padding:0 6px">Oferta -<%= j.getDescuento() %>%</span>
+                                    <del><%= Moneda.cop(j.getPrecioNormal()) %></del>
+                                <% } %>
                                 <span class="juego-precio"><%= Moneda.cop(j.getPrecio()) %></span>
                             <% } %>
                         </a>

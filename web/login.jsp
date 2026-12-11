@@ -9,7 +9,7 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>GameJod- Inicio de sesion </title>
+        <title>GameJod - Inicio de sesion</title>
         <link rel="stylesheet" href="login.css">
     </head>
     <body>
@@ -22,8 +22,15 @@
         <main class="login-contenedor">
             <div class="login-caja">
                 <h1>Inicio de sesion</h1>
+
                 <% if ("1".equals(request.getParameter("error"))) { %>
                 <p class="login-error">Usuario o contraseña incorrectos</p>
+                <% } %>
+                <% if ("2".equals(request.getParameter("error"))) { %>
+                <p class="login-error">Cuenta bloqueada por 3 intentos fallidos. Espera 5 minutos.</p>
+                <% } %>
+                <% if ("ok".equals(request.getParameter("registro"))) { %>
+                <p>Cuenta creada correctamente. Ya puedes iniciar sesión.</p>
                 <% } %>
 
                 <form action="AuthController" method="post">

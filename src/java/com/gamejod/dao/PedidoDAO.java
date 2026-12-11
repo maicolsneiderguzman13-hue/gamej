@@ -14,7 +14,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
-
 /**
  *
  * @author maico
@@ -29,11 +28,6 @@ public class PedidoDAO {
         return c;
     }
 
-    /**
-     * Convierte el carrito del usuario en un pedido. Todo ocurre en UNA transaccion:
-     * o se hace todo (pedido, lineas, stock descontado, carrito vacio) o no se hace nada.
-     * Devuelve el id del pedido.
-     */
     public int crearDesdeCarrito(int usuarioId) throws SQLException, CompraException {
         try (Connection c = conectar()) {
             c.setAutoCommit(false);
@@ -62,10 +56,9 @@ public class PedidoDAO {
         }
     }
 
-    /** Lee el carrito y bloquea las filas de los juegos para que nadie mas compre el mismo stock a la vez. */
     private List<ItemCarrito> leerCarritoBloqueando(Connection c, int usuarioId)
             throws SQLException, CompraException {
-        String sql = "SELECT j.id, j.titulo, j.imagen, j.precio, j.stock, j.proximamente, j.activo, ci.cantidad "
+        String sql = "SELECT j.id, j.titulo, j.imagen, FLOOR(j.precio * (100 - j.descuento) / 100) AS precio, j.stock, j.proximamente, j.activo, ci.cantidad "
                 + "FROM carrito_item ci JOIN juego_catalogo j ON j.id = ci.juego_id "
                 + "WHERE ci.usuario_id = ? ORDER BY j.id FOR UPDATE";
         List<ItemCarrito> items = new ArrayList<>();
@@ -155,7 +148,6 @@ public class PedidoDAO {
         }
     }
 
-    /** Un pedido con sus lineas, solo si pertenece a ese usuario. null si no existe o es de otro. */
     public Pedido obtener(int pedidoId, int usuarioId) throws SQLException {
         try (Connection c = conectar()) {
             Pedido p = null;
@@ -192,7 +184,6 @@ public class PedidoDAO {
         }
     }
 
-    /** Historial del usuario, el mas reciente primero (sin lineas). */
     public List<Pedido> listar(int usuarioId) throws SQLException {
         List<Pedido> lista = new ArrayList<>();
         try (Connection c = conectar(); PreparedStatement ps = c.prepareStatement(
@@ -216,4 +207,3 @@ public class PedidoDAO {
         return p;
     }
 }
-

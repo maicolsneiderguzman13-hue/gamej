@@ -72,16 +72,27 @@ public class AuthController extends HttpServlet {
                 vieja.invalidate();   // sesión nueva al entrar (evita fijación de sesión)
             }
             HttpSession session = request.getSession(true);
-            session.setAttribute("usuario", usuario);
+            session.setAttribute("usuario", cr.usuario);
             session.setAttribute("usuarioId", cr.id);
             session.setMaxInactiveInterval(30 * 60);
             response.sendRedirect("index.jsp");
         } else {
+            // Los intentos se cuentan en la sesion: al cerrar el navegador empiezan de cero
+            HttpSession s = request.getSession(true);
+            String clave = "fallos_" + cr.id;
+            Integer antes = (Integer) s.getAttribute(clave);
+            int fallos = (antes == null) ? 1 : antes + 1;
+            s.setAttribute(clave, fallos);
+
             boolean bloqueada = false;
-            try {
-                bloqueada = dao.registrarFallo(cr.id, MAX_INTENTOS, MINUTOS_BLOQUEO);
-            } catch (SQLException ex) {
-                System.getLogger(AuthController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            if (fallos >= MAX_INTENTOS) {
+                s.removeAttribute(clave);
+                try {
+                    // Tercer fallo: bloquea la cuenta en la base de datos
+                    bloqueada = dao.registrarFallo(cr.id, 1, MINUTOS_BLOQUEO);
+                } catch (SQLException ex) {
+                    System.getLogger(AuthController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                }
             }
             response.sendRedirect(bloqueada ? "login.jsp?error=2" : "login.jsp?error=1");
         }

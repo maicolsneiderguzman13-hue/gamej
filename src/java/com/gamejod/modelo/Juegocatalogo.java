@@ -8,6 +8,7 @@ package com.gamejod.modelo;
  *
  * @author maico
  */
+
 public class Juegocatalogo {
     private int id;
     private String titulo;
@@ -23,7 +24,20 @@ public class Juegocatalogo {
     private String clasificacion;
     private Double calificacion;
     private int numCalificaciones;
- 
+    private int precioNormal;
+    private int descuento;
+    private boolean activo = true;
+
+    public void aplicarPrecio(int normal, int porcentaje) {
+        this.precioNormal = normal;
+        this.descuento = porcentaje;
+        this.precio = (int) (normal * (long) (100 - porcentaje) / 100);
+    }
+
+    public int getPrecioNormal() { return precioNormal; }
+    public int getDescuento() { return descuento; }
+    public boolean isActivo() { return activo; }
+    public void setActivo(boolean activo) { this.activo = activo; }
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public String getTitulo() { return titulo; }
@@ -40,7 +54,6 @@ public class Juegocatalogo {
     public void setStock(int stock) { this.stock = stock; }
     public boolean isProximamente() { return proximamente; }
     public void setProximamente(boolean proximamente) { this.proximamente = proximamente; }
- 
     public String getBanner() { return banner; }
     public void setBanner(String banner) { this.banner = banner; }
     public String getJugadores() { return jugadores; }

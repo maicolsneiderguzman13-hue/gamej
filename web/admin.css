@@ -1,0 +1,56 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 11/12/2026, 3:19:15 p. m.
+    Author     : maico
+*/
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; display: flex; min-height: 100vh; background: #fff; }
+.lateral { width: 240px; background: #55adff; padding: 30px 30px; text-align: center; flex-shrink: 0; }
+.lateral img { width: 140px; margin-bottom: 20px; }
+.lateral a { display: block; padding: 22px 0; color: #000; text-decoration: none; border-top: 2px solid #000; }
+.lateral a:last-child { border-bottom: 2px solid #000; }
+.lateral a.activo { text-decoration: underline; text-underline-offset: 8px; font-weight: bold; }
+.contenido { flex: 1; padding: 0 24px 30px; min-width: 0; }
+.barra { display: flex; align-items: center; gap: 20px; border-bottom: 3px solid #0a2fb0; padding: 12px 0; }
+.barra h1 { font-size: 22px; margin: 0; }
+.buscar { flex: 1; display: flex; max-width: 460px; margin: auto; }
+.buscar input[type=text] { flex: 1; min-width: 0; padding: 12px; border: 3px solid #000; border-right: 0; }
+.buscar button { border: 3px solid #000; border-left: 0; background: #fff; color: #000; }
+.puntos { position: relative; }
+.puntos summary { list-style: none; font-size: 34px; cursor: pointer; padding: 0 10px; }
+.puntos div { position: absolute; right: 0; top: 52px; width: 270px; background: #fff; border: 5px solid #000; border-radius: 28px; padding: 18px; z-index: 5; }
+.puntos a { display: block; text-align: center; padding: 8px; margin: 8px 0; border: 2px solid #000; color: #000; text-decoration: none; background: #f4f6fa; }
+.puntos a.salir { background: #ff3030; }
+.caja { max-width: 620px; margin: 20px auto; border: 3px solid #000; }
+.caja h2 { margin: 0; padding: 18px; text-align: center; border-bottom: 3px solid #000; }
+.caja h3 { padding: 0 16px; }
+.fila { display: flex; border-bottom: 3px solid #000; }
+.fila:last-child { border-bottom: 0; }
+.juego { flex: 1; text-align: center; padding: 14px; border-right: 3px solid #000; }
+.juego img { width: 160px; height: 160px; object-fit: contain; }
+.datos { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; position: relative; }
+.lapiz { position: absolute; top: 10px; right: 14px; }
+.caja a { color: #000; text-decoration: none; font-size: 18px; }
+.opcion { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 22px 20px; border-bottom: 2px solid #000; margin: 0; }
+.opcion a { font-size: 28px; margin-left: 28px; }
+.formulario { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+.formulario img { width: 140px; align-self: center; }
+.formulario label { display: flex; flex-direction: column; gap: 4px; font-weight: bold; }
+.formulario input, .formulario select { padding: 8px; font-size: 15px; }
+button { padding: 9px 16px; border: 2px solid #000; border-radius: 6px; background: #222; color: #fff; cursor: pointer; }
+button.plano { display: block; background: #fff; color: #000; border: 0; font-size: 15px; margin: 0 auto; }
+button.plano:disabled { color: #aaa; cursor: default; }
+.etiqueta { background: #ff3030; color: #fff; border-radius: 4px; padding: 2px 8px; font-size: 12px; }
+.etiqueta.gris { background: #777; }
+.bien, .mal { max-width: 620px; margin: 14px auto 0; padding: 10px; }
+.bien { background: #dff5e1; }
+.mal { background: #fde2e2; }
+.nota { padding: 0 20px; }
+@media (max-width: 700px) {
+    body { flex-direction: column; }
+    .lateral { width: 100%; }
+    .barra { flex-wrap: wrap; }
+}

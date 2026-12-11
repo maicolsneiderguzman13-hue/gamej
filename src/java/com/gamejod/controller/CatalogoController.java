@@ -21,7 +21,7 @@ import jakarta.servlet.http.HttpServletResponse;
  */
 @WebServlet(name = "CatalogoController", urlPatterns = {"/CatalogoController"})
 public class CatalogoController extends HttpServlet {
- 
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -32,6 +32,9 @@ public class CatalogoController extends HttpServlet {
         JuegoDAO dao = new JuegoDAO();
         try {
             List<Juegocatalogo> juegos = dao.listar(q, categoria, plataforma);
+            if ("1".equals(request.getParameter("ofertas"))) {
+                juegos.removeIf(j -> j.getDescuento() == 0);
+            }
             request.setAttribute("juegos", juegos);
             request.setAttribute("categorias", dao.valoresDistintos("categoria"));
             request.setAttribute("plataformas", dao.valoresDistintos("plataforma"));
@@ -44,4 +47,3 @@ public class CatalogoController extends HttpServlet {
         request.getRequestDispatcher("catalogo.jsp").forward(request, response);
     }
 }
- 

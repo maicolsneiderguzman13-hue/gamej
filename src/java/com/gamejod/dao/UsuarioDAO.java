@@ -19,6 +19,7 @@ public class UsuarioDAO {
     /** Datos que necesita el login de un usuario. */
     public static class Credencial {
         public int id;
+        public String usuario;
         public String password;
         public boolean bloqueado;
     }
@@ -33,17 +34,19 @@ public class UsuarioDAO {
  
     /** Busca al usuario; devuelve null si no existe. */
     public Credencial buscar(String usuario) throws SQLException {
-        String sql = "SELECT id, password, "
+        String sql = "SELECT id, usuario, password, "
                 + "(bloqueado_hasta IS NOT NULL AND bloqueado_hasta > NOW()) AS bloqueado "
-                + "FROM usuario WHERE usuario = ?";
+                + "FROM usuario WHERE usuario = ? OR correo = ?";
         try (Connection c = conectar(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, usuario);
+            ps.setString(2, usuario);
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) {
                     return null;
                 }
                 Credencial cr = new Credencial();
                 cr.id = rs.getInt("id");
+                cr.usuario = rs.getString("usuario");
                 cr.password = rs.getString("password");
                 cr.bloqueado = rs.getBoolean("bloqueado");
                 return cr;
